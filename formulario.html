@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .resultado { margin-top: 20px; padding: 10px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h1>Introduce tus datos para rellenar el formulario</h1>
+
+    <form id="formulario">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre"><br><br>
+
+        <label for="edad">Edad:</label>
+        <input type="number" id="edad"><br><br>
+
+        <label for="correo">Correo:</label>
+        <input type="email" id="correo"><br><br>
+
+        <button type="button" id="mostrar">Mostrar Datos</button>
+        <button type="button" id="borrar">Borrar Datos</button>
+    </form>
+
+    <div id="resultado" class="resultado"></div>
+
+    <script>
+        document.getElementById("mostrar").addEventListener("click", function() {
+             let nombre = document.getElementById("nombre").value;
+            let edad = document.getElementById("edad").value;
+            let correo = document.getElementById("correo").value;
+
+            if (nombre === "" || edad === "" || correo === "") {
+                document.getElementById("resultado").innerHTML = "<p><strong>Por favor rellene todos los campos</strong></p>";
+                document.getElementById("resultado").classList.add("error");
+                return;
+        }
+
+            document.getElementById("resultado").innerHTML = `
+                <p><strong>Nombre:</strong> ${nombre}</p>
+                <p><strong>Edad:</strong> ${edad}</p>
+                <p><strong>Correo:</strong> ${correo}</p>
+            `;
+
+            console.log("Nombre:", nombre);
+            console.log("Edad:", edad);
+            console.log("Correo:", correo);
+
+            document.getElementById("resultado").style.backgroundColor = "#f0f8ff";
+            document.getElementById("resultado").style.borderColor = "#3399ff";
+        });
+
+        document.getElementById("borrar").addEventListener("click", function() {
+            document.getElementById("resultado").innerHTML = "";
+            document.getElementById("resultado").style.backgroundColor = "";
+            document.getElementById("resultado").style.borderColor = "#ccc";
+        });
+    </script>
+</body>
+</html>
